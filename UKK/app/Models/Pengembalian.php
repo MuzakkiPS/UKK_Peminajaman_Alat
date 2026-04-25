@@ -1,0 +1,25 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+
+class Pengembalian extends Model
+{
+    protected $table = 'pengembalians';
+
+protected $fillable = [
+    'peminjaman_id',
+    'tanggal_dikembalikan',
+    'kondisi',
+    'denda',
+    'status',
+    'status_bayar',
+        'metode_pengembalian'
+];
+
+    public function peminjaman()
+    {
+        return $this->belongsTo(Peminjaman::class);
+    }
+}
